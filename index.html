@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Dictionary Viewer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0f1116;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #fff;
+  }
+
+  .category, .character {
+    background: #1a1c22;
+    margin: 10px 0;
+    border-radius: 8px;
+    padding: 10px;
+    position: relative;
+  }
+
+  .category:hover {
+    background: #22242a;
+  }
+
+  .category-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+
+  .minimize-btn {
+    background: #333;
+    color: #ddd;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    text-align: center;
+    line-height: 22px;
+    font-size: 18px;
+    transition: 0.2s;
+  }
+
+  .minimize-btn:hover {
+    background: #444;
+    color: white;
+  }
+
+  .details {
+    margin-left: 15px;
+    margin-top: 5px;
+    display: block;
+  }
+
+  .collapsed > .details {
+    display: none;
+  }
+
+  .ability {
+    background: #282b33;
+    padding: 4px 8px;
+    margin: 3px;
+    border-radius: 5px;
+    display: inline-block;
+    color: #a6d1ff;
+  }
+
+  .rarity {
+    font-weight: bold;
+  }
+
+  .OK { color: #9fd3c7; }
+  .Good { color: #7fffd4; }
+  .Great { color: #ffd700; }
+  .Super { color: #ff69b4; }
+  .Incredible { color: #ff4500; }
+</style>
+</head>
+<body>
+
+<h1>Character Dictionary</h1>
+<div id="container"></div>
+
+<script>
+const data = {
+    "AllCharacters": {
+        "Hitters": {
+            "Name": "Hitters",
+            "Jumper": {
+                "Jumper": {
+                    "Rarity": "OK",
+                    "Price": 0,
+                    "Name": "Jumper",
+                    "IsSkin": false,
+                    "Speed": 16,
+                    "Stamina": 40,
+                    "SprintSpeed": 22,
+                    "Abilities": ["Double Jump", "High Hop"],
+                    "Info": "TBA."
+                },
+                "Whacker": {
+                    "Rarity": "Good",
+                    "Price": 550,
+                    "Name": "Whacker",
+                    "IsSkin": true,
+                    "Speed": 15,
+                    "Stamina": 50,
+                    "SprintSpeed": 23,
+                    "Abilities": ["Double Jump", "High Hop", "Hat Whack"],
+                    "Info": "TBA."
+                },
+                "Leaper": {
+                    "Rarity": "Good",
+                    "Price": 950,
+                    "Name": "Leaper",
+                    "IsSkin": true,
+                    "Speed": 17,
+                    "Stamina": 40,
+                    "SprintSpeed": 22,
+                    "Abilities": ["Double Jump", "High Hop", "Ultimate Leap"],
+                    "Info": "TBA."
+                }
+            },
+            "Mover": {
+                "Mover": {
+                    "Rarity": "OK",
+                    "Price": 0,
+                    "Name": "Mover",
+                    "IsSkin": false,
+                    "Speed": 17,
+                    "Stamina": 50,
+                    "SprintSpeed": 26,
+                    "Abilities": ["Dash", "Outta Here"],
+                    "Info": "TBA."
+                },
+                "Walker": {
+                    "Rarity": "OK",
+                    "Price": 890,
+                    "Name": "Jumper",
+                    "IsSkin": false,
+                    "Speed": 17,
+                    "Stamina": 55,
+                    "SprintSpeed": 26,
+                    "Abilities": ["Dash", "Outta Here", "Slam Kick"],
+                    "Info": "TBA."
+                },
+                "Runner": {
+                    "Rarity": "Great",
+                    "Price": 1200,
+                    "Name": "Runner",
+                    "IsSkin": false,
+                    "Speed": 18,
+                    "Stamina": 55,
+                    "SprintSpeed": 29,
+                    "Abilities": ["Dash", "Outta Here", "Imbalance", "Wallrun"],
+                    "Info": "TBA."
+                }
+            },
+            "Locker": {
+                "Locker": {
+                    "Rarity": "Good",
+                    "Price": 1800,
+                    "Name": "Locker",
+                    "IsSkin": false,
+                    "Speed": 16,
+                    "Stamina": 40,
+                    "SprintSpeed": 24,
+                    "Abilities": ["Teleportation"],
+                    "Info": "TBA."
+                },
+                "Shiftlocker": {
+                    "Rarity": "Super",
+                    "Price": 2400,
+                    "Name": "Shiftlocker",
+                    "IsSkin": true,
+                    "Speed": 18,
+                    "Stamina": 60,
+                    "SprintSpeed": 29,
+                    "Abilities": ["No Bounds"],
+                    "Info": "TBA."
+                }
+            }
+        },
+        "Intruders": {
+            "Name": "Intruders",
+            "Wasp": {
+                "Wasp": {
+                    "Rarity": "OK",
+                    "Price": 0,
+                    "Name": "Wasp",
+                    "IsSkin": false,
+                    "Speed": 22,
+                    "Stamina": 100,
+                    "SprintSpeed": 31,
+                    "Abilities": ["Sting", "Pain Producer"],
+                    "Info": "TBA."
+                },
+                "Bee": {
+                    "Rarity": "Great",
+                    "Price": 1900,
+                    "Name": "Bee",
+                    "IsSkin": false,
+                    "Speed": 24,
+                    "Stamina": 80,
+                    "SprintSpeed": 33,
+                    "Abilities": ["Sting", "Pain Producer", "Sticky Suprise"],
+                    "Info": "TBA."
+                },
+                "Hornet": {
+                    "Rarity": "Incredible",
+                    "Price": 8600,
+                    "Name": "Hornet",
+                    "IsSkin": true,
+                    "Speed": 26,
+                    "Stamina": 90,
+                    "SprintSpeed": 39,
+                    "Abilities": ["Sting", "Pain Producer", "Venomous Injection", "Toxic End"],
+                    "Info": "TBA."
+                }
+            }
+        }
+    }
+};
+
+// Create recursive dictionary view
+function createDictionary(obj, parent) {
+  for (let key in obj) {
+    if (typeof obj[key] === "object" && !Array.isArray(obj[key])) {
+      const section = document.createElement("div");
+      section.className = "category";
+
+      const titleBar = document.createElement("div");
+      titleBar.className = "category-title";
+      titleBar.textContent = key;
+
+      const minimize = document.createElement("button");
+      minimize.className = "minimize-btn";
+      minimize.textContent = "–";
+      minimize.addEventListener("click", e => {
+        e.stopPropagation();
+        section.classList.toggle("collapsed");
+        minimize.textContent = section.classList.contains("collapsed") ? "+" : "–";
+      });
+
+      titleBar.appendChild(minimize);
+      section.appendChild(titleBar);
+
+      const details = document.createElement("div");
+      details.className = "details";
+      section.appendChild(details);
+      parent.appendChild(section);
+
+      createDictionary(obj[key], details);
+    } else if (typeof obj[key] !== "object") {
+      const info = document.createElement("div");
+      info.innerHTML = `<strong>${key}:</strong> ${obj[key]}`;
+      parent.appendChild(info);
+    }
+  }
+
+  if (obj.Rarity) {
+    const character = document.createElement("div");
+    character.className = "character";
+    character.innerHTML = `
+      <h3>${obj.Name}</h3>
+      <p class="rarity ${obj.Rarity}">Rarity: ${obj.Rarity}</p>
+      <p>Price: ${obj.Price}</p>
+      <p>Speed: ${obj.Speed}</p>
+      <p>Stamina: ${obj.Stamina}</p>
+      <p>Sprint Speed: ${obj.SprintSpeed}</p>
+      <p>Is Skin: ${obj.IsSkin ? "Yes" : "No"}</p>
+      <p>Abilities:</p>
+      <div>${obj.Abilities.map(a => `<span class="ability">${a}</span>`).join(" ")}</div>
+      <p>Info: ${obj.Info}</p>
+    `;
+    parent.appendChild(character);
+  }
+}
+
+createDictionary(data.AllCharacters, document.getElementById("container"));
+</script>
+</body>
+</html>
